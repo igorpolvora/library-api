@@ -1,0 +1,15 @@
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\controller\AuthController.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\controller\BookController.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\controller\LoanController.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\controller\UserController.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\domain\Book.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\domain\Loan.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\domain\User.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\LibraryApplication.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\repository\BookRepository.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\repository\LoanRepository.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\repository\UserRepository.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\security\JwtAuthenticationFilter.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\security\JwtService.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\security\SecurityConfig.java
+P:\Igor Duarte\WorkSpace\Java\api-library\src\main\java\com\example\library\security\UserDetailsServiceImpl.java
