@@ -1,71 +1,88 @@
-# API Library
+# Library Management System
 
-Biblioteca Java com Spring Boot, JWT e PostgreSQL em Docker Compose.
+Aplicação completa de gerenciamento de biblioteca com autenticação JWT, CRUD de livros, usuários e empréstimos.
 
-## Como rodar
+**Stack**: Java 21 + Spring Boot | React 18 + Vite | PostgreSQL | Docker Compose
 
-1. Subir o stack:
+## 🚀 Início rápido
+
+### Com Docker (recomendado)
 
 ```bash
 docker compose up --build
 ```
 
-2. API disponível em `http://localhost:8080`
+Acesse:
+- Frontend: http://localhost:3000
+- API: http://localhost:8080
+- Postgres: localhost:5432 (credenciais no docker-compose.yml)
 
-3. Registrar usuário:
+### Desenvolvimento local
 
+**Backend:**
 ```bash
-curl -X POST http://localhost:8080/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin","email":"admin@example.com","password":"password123"}'
+mvn clean package
+java -jar target/api-library-1.0.0.jar
 ```
 
-4. Fazer login:
-
+**Frontend:**
 ```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## 📚 Estrutura
+
+```
+├── src/                    # Backend (Java/Spring Boot)
+├── frontend/               # Frontend (React/Vite)
+├── docker-compose.yml      # Orquestração
+├── Dockerfile              # Build da API
+├── pom.xml                 # Dependências Maven
+└── postman_collection.json # Testes da API
+```
+
+## 🔑 Endpoints
+
+### Auth
+- `POST /auth/register` - Registrar
+- `POST /auth/login` - Login
+
+### Books, Users, Loans
+- `GET /{resource}` - Listar
+- `POST /{resource}` - Criar
+- `GET /{resource}/{id}` - Buscar
+- `PUT /{resource}/{id}` - Atualizar
+- `DELETE /{resource}/{id}` - Deletar
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md) para documentação completa.
+
+## 📝 Testes
+
+### Postman
+Importe `postman_collection.json` no Postman.
+
+### cURL
+```bash
+# Login
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"password123"}'
 ```
 
-O retorno traz `token`, que deve ser usado no cabeçalho `Authorization: Bearer <token>`.
+## 🔐 Variáveis de ambiente
 
-## Endpoints
+Copie `.env.example` para `.env` e configure suas credenciais.
 
-### Auth
-- `POST /auth/register`
-- `POST /auth/login`
+## 📖 Mais informações
 
-### Books
-- `GET /books`
-- `POST /books`
-- `GET /books/{id}`
-- `PUT /books/{id}`
-- `DELETE /books/{id}`
+- [Documentação completa](CONTRIBUTING.md)
+- Estrutura do projeto
+- Deploy em produção
+- Segurança e otimizações
 
-### Users
-- `GET /users`
-- `POST /users`
-- `GET /users/{id}`
-- `PUT /users/{id}`
-- `DELETE /users/{id}`
+## 📄 Licença
 
-### Loans
-- `GET /loans`
-- `GET /loans/user/{userId}`
-- `POST /loans`
-- `PUT /loans/{id}/return`
+MIT License - veja [LICENSE](LICENSE) para detalhes.
 
-## Postman
-
-A coleção Postman está disponível em `postman_collection.json`.
-
-## Variáveis de ambiente
-
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USERNAME`
-- `DB_PASSWORD`
-- `JWT_SECRET`
-- `JWT_EXPIRATION_MS`

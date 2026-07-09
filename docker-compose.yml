@@ -28,5 +28,15 @@ services:
     ports:
       - "8080:8080"
 
+  frontend:
+    build: ./frontend
+    container_name: library-frontend
+    depends_on:
+      - api
+    environment:
+      VITE_API_URL: http://api:8080
+    ports:
+      - "3000:3000"
+
 volumes:
   postgres-data:
